@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Submit Patient Diagnosis</h2>
+    <p>Enter the diagnosis details for the selected appointment.</p>
+
+    <form method="POST" action="{{ url_for('submit_diagnosis') }}">
+
+        <label for="appointment_id">Appointment ID</label>
+        <input
+            type="text"
+            id="appointment_id"
+            name="appointment_id"
+            value="{{ appointment_id or '' }}"
+            required
+        >
+
+        <label for="diagnosis">Diagnosis</label>
+        <textarea
+            id="diagnosis"
+            name="diagnosis"
+            rows="5"
+            placeholder="Enter patient diagnosis..."
+            required
+        ></textarea>
+
+        <button type="submit">Submit Diagnosis</button>
+
+    </form>
+</div>
+
+{% endblock %}
